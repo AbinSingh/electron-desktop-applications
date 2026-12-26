@@ -2,28 +2,65 @@
   "name": "electron-desktop-applications",
   "version": "0.1.0",
   "private": true,
+  "main": "dist-electron/main.cjs",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "build:electron": "node esbuild.config.mjs",
+    "electron:dev": "npm run build:electron && electron .",
+    "dist:win": "npm run build && npm run build:electron && electron-builder --win nsis"
   },
-  "dependencies": {
-    "next": "16.5.3",
-    "react": "19.3.1",
-    "react-dom": "19.3.1"
-  },
-  "devDependencies": {
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "babel-plugin-react-compiler": "1.0.0",
-    "electron": "^45.8.2",
-    "electron-builder": "^26.18.0",
-    "esbuild": "^0.28.2",
-    "eslint": "^10",
-    "eslint-config-next": "16.5.3",
-    "typescript": "^5"
+  "build": {
+    "appId": "com.example.stringdesktop",
+    "productName": "String Desktop",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": ".next/standalone",
+        "to": "next-app"
+      },
+      {
+        "from": ".next/static",
+        "to": "next-app/.next/static"
+      },
+      {
+        "from": "public",
+        "to": "next-app/public"
+      }
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "dependencies": {
+      "next": "16.5.3",
+      "react": "19.3.1",
+      "react-dom": "19.3.1"
+    },
+    "devDependencies": {
+      "@types/node": "^20",
+      "@types/react": "^19",
+      "@types/react-dom": "^19",
+      "babel-plugin-react-compiler": "1.0.0",
+      "electron": "^45.8.2",
+      "electron-builder": "^26.18.0",
+      "esbuild": "^0.28.2",
+      "eslint": "^10",
+      "eslint-config-next": "16.5.3",
+      "typescript": "^5"
+    }
   }
 }
 
